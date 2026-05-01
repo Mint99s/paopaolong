@@ -146,8 +146,26 @@ def create_particle_surface(color, size=4):
     pygame.draw.circle(surface, color, (size, size), size)
     return surface
 
+def get_chinese_font(font_size):
+    import os
+    font_paths = [
+        "C:/Windows/Fonts/msyh.ttc",
+        "C:/Windows/Fonts/simhei.ttf",
+        "C:/Windows/Fonts/simsun.ttc",
+        "C:/Windows/Fonts/msyhbd.ttc",
+    ]
+    
+    for font_path in font_paths:
+        if os.path.exists(font_path):
+            try:
+                return pygame.font.Font(font_path, font_size)
+            except:
+                continue
+    
+    return pygame.font.Font(None, font_size)
+
 def draw_text(surface, text, x, y, font_size=36, color=WHITE, center=False):
-    font = pygame.font.Font(None, font_size)
+    font = get_chinese_font(font_size)
     text_surface = font.render(text, True, color)
     text_rect = text_surface.get_rect()
     
