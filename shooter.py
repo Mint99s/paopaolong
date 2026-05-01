@@ -89,17 +89,18 @@ class Shooter:
     def update_angle(self, mouse_pos):
         mouse_x, mouse_y = mouse_pos
         dx = mouse_x - self.x
-        dy = mouse_y - self.y
+        dy_flipped = self.y - mouse_y
         
-        angle = math.degrees(math.atan2(dy, dx)) + 90
+        angle = math.degrees(math.atan2(dy_flipped, dx))
         
         if angle < 0:
             angle += 360
         
-        if angle > 180 and angle < 270:
-            angle = 180
-        elif angle >= 270:
-            angle = 0
+        if angle >= 180 and angle <= 360:
+            if angle > 270:
+                angle = MIN_ANGLE
+            else:
+                angle = MAX_ANGLE
         
         self.angle = max(MIN_ANGLE, min(MAX_ANGLE, angle))
     

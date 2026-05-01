@@ -42,9 +42,9 @@ class Bubble:
         self.x, self.y = self.get_grid_position()
     
     def shoot(self, angle):
-        rad = math.radians(angle - 90)
+        rad = math.radians(angle)
         self.vx = math.cos(rad) * BUBBLE_SPEED
-        self.vy = math.sin(rad) * BUBBLE_SPEED
+        self.vy = -math.sin(rad) * BUBBLE_SPEED
         self.is_flying = True
     
     def update(self):
